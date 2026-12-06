@@ -143,3 +143,8 @@ html[lang="uk"] .pub-meta span{overflow-wrap:anywhere}
 /* New portrait: retain mobile-first ordering and keep the face within the crop. */
 .hero-portrait img{object-position:center 25%}
 @media(max-width:760px){.hero-portrait img{object-position:center 20%}}
+
+/* Keep the original portrait intact; hide its thin left edge and blend into the desktop hero. */
+.hero-portrait img{width:101.5%;max-width:none;left:-1.5%;object-position:center 25%}
+@media(min-width:761px){.hero-portrait::after{content:"";position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(to right,var(--navy),transparent);pointer-events:none}}
+@media(max-width:760px){.hero-portrait{order:-1;height:clamp(280px,81vw,600px)}.hero-portrait img{object-position:center 6%}}
