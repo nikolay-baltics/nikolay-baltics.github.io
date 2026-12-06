@@ -139,3 +139,7 @@ html[lang="uk"] .pub-meta span{overflow-wrap:anywhere}
   .hero .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
   .hero .hero-action{min-width:0;width:100%;min-height:48px;padding:10px 12px;font-size:13px;line-height:1.4}
 }
+
+/* New portrait: retain mobile-first ordering and keep the face within the crop. */
+.hero-portrait img{object-position:center 25%}
+@media(max-width:760px){.hero-portrait img{object-position:center 20%}}
