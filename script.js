@@ -49,3 +49,33 @@ document.querySelector('.filters').hidden = false;
 filterPublications();
 }
 document.querySelector('#copyright-year').textContent = new Date().getFullYear();
+
+const copyEmail = document.querySelector('.copy-email');
+if (copyEmail) {
+  const address = document.querySelector('.contact-mail .email span');
+  const status = document.querySelector('.copy-status');
+  const uk = document.documentElement.lang === 'uk';
+  let reset;
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      copyEmail.classList.add('copied');
+      status.textContent = uk ? 'Адресу скопійовано' : 'Email address copied';
+    } catch {
+      // Keep the address usable in browsers that block clipboard access.
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyEmail.classList.remove('copied');
+      status.textContent = uk ? 'Скопіюйте виділену адресу' : 'Copy the selected address';
+    }
+    reset = setTimeout(() => {
+      copyEmail.classList.remove('copied');
+      status.textContent = '';
+    }, 3500);
+  });
+}
