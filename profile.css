@@ -25,50 +25,88 @@
   --profile-sans: "DM Sans", Arial, sans-serif;
   --profile-gold: #e5c989;
 }
-.affiliations { background: #142f43; border: 0; box-shadow: inset 0 1px 0 #344d60; }
-.affiliations > div {
-  width: var(--profile-width); max-width: none; margin: auto; padding: 30px 0;
-  grid-template-columns: 198px minmax(0, 2fr) minmax(0, 3fr);
-  gap: 18px; align-items: stretch;
+
+/* The two positions share the column layout of the following About section. */
+.affiliations {
+  --affiliation-accent: #e7ca8c;
+  background: var(--navy); color: white; border: 0;
+  font: 400 1rem/1.45 var(--profile-sans);
 }
-.affiliations .small-label {
-  display: flex; align-items: center; font: 700 12px/18px var(--profile-sans);
-  letter-spacing: .135em; color: #e4c687;
+.affiliations > div { display: block; max-width: 1280px; margin: auto; padding: 27px 40px 32px; }
+.affiliations h2 {
+  display: flex; align-items: center; margin-bottom: 24px;
+  font: 400 1.875rem/1.26 var(--profile-serif); letter-spacing: -.036em;
+}
+.affiliations h2::after { content: ""; height: 1px; flex: 1; background: #3e586c; margin-left: 28px; }
+.affiliations a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px;
+  grid-template-areas: "role arrow" "name arrow"; align-content: start; align-items: center;
+  position: relative; padding: 3px 0; color: white;
+}
+.affiliations a + a::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: -40px; width: 1px; background: #40586b;
+}
+.affiliation-role {
+  grid-area: role; color: var(--affiliation-accent); font-weight: 700;
+  letter-spacing: .01em; line-height: 1.32;
+}
+.affiliation-name {
+  grid-area: name; font: 400 clamp(1.125rem, 1.66vw, 1.375rem)/1.26 var(--profile-serif);
+  letter-spacing: -.025em; text-wrap: balance;
 }
 .affiliation-abbr { white-space: nowrap; }
-.affiliations p { display: flex; min-width: 0; min-height: 86px; padding: 0; border: none; }
-.affiliations p a {
-  flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex;
-  flex-direction: column; justify-content: center; position: relative;
-  padding: 12px 55px 12px 23px;
-  color: white; border: 1px solid #536c7e; border-radius: 6px;
+.affiliation-arrow {
+  grid-area: arrow; display: grid; place-items: center; align-self: start;
+  margin-top: 12px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #637989; color: var(--affiliation-accent);
 }
-.affiliation-name { font: 400 clamp(17px, 1.42vw, 20.5px)/1.28 var(--profile-serif); letter-spacing: -.02em; text-wrap: balance; }
-.affiliation-role { display: block; order: 1; margin-top: 5px; font: 400 15.5px/1.35 var(--profile-sans); color: #c0d0db; }
-.affiliations p a::after {
-  content: ""; position: absolute; right: 19px; top: 50%; transform: translateY(-50%);
-  width: 22px; height: 22px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e4c687' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M6 5h13v13'/%3E%3C/svg%3E") center/19px 19px no-repeat;
+.affiliations a:focus-visible { outline: 2px solid var(--affiliation-accent); outline-offset: 3px; }
+.affiliations a:hover .affiliation-name, .affiliations a:focus-visible .affiliation-name {
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
 }
-.affiliations p a:hover, .affiliations p a:focus-visible {
-  color: white; text-decoration: none; border-color: #a4bbc8; background: #1e4058;
+.affiliations a:hover .affiliation-arrow, .affiliations a:focus-visible .affiliation-arrow {
+  background: var(--affiliation-accent); border-color: var(--affiliation-accent); color: var(--navy);
 }
-.affiliations p a:focus-visible { outline: 2px solid #ffe2a3; outline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .affiliations p a { transition: background-color .18s, border-color .18s; }
+  .affiliation-arrow { transition: background-color .16s, color .16s, border-color .16s; }
+}
+@media (max-width: 1279px) {
+  .affiliation-name { font-size: 1.25rem; }
+}
+@media (max-width: 1200px) {
+  .affiliation-name { font-size: 1.125rem; }
+}
+@media (max-width: 1100px) {
+  .affiliations > div { padding-left: 30px; padding-right: 30px; }
+  .affiliations .split { grid-template-columns: minmax(0, .87fr) minmax(0, 1.28fr); }
+  .affiliations a + a::before { left: -22px; }
+}
+@media (max-width: 760px), (max-width: 960px) and (max-height: 540px) {
+  /* Keep the previous screen’s buttons out of view when opening #affiliations. */
+  .affiliations { scroll-margin-top: -16px; }
+  .affiliations > div { max-width: 580px; padding: 26px 22px 12px; }
+  .affiliations h2 { font-size: 1.625rem; line-height: 1.25; margin-bottom: 4px; }
+  .affiliations h2::after { margin-left: 18px; }
+  .affiliations .split { display: block; }
+  .affiliations a { padding: 18px 0; gap: 6px 13px; }
+  .affiliations a + a { border-top: 1px solid #3e586c; }
+  .affiliations a + a::before { content: none; }
+  .affiliation-arrow { align-self: center; margin-top: 0; width: 32px; height: 32px; }
+  .affiliation-role { font-size: .9375rem; text-wrap: balance; }
+}
+@media (max-width: 760px) {
+  .affiliations { scroll-margin-top: -17px; }
+}
+@media (max-width: 380px) {
+  .affiliations { scroll-margin-top: -21px; }
+}
+@media (max-width: 370px) {
+  .affiliations > div { padding-left: 16px; padding-right: 16px; }
+  .affiliations h2 { font-size: 1.4375rem; }
+  .affiliations a { column-gap: 10px; }
+  .affiliation-name { font-size: 1.0625rem; }
 }
 
-/* Separate the three mobile links with a single rule. */
-@media (max-width: 760px), (max-width: 960px) and (max-height: 540px) {
-  .affiliations > div { width: auto; max-width: 36rem; padding: 25px 22px 10px; grid-template-columns: 1fr; gap: 0; }
-  .affiliations .small-label { font-size: 11px; margin-bottom: 5px; }
-  .affiliations p { min-height: 0; }
-  .affiliations p + p { border-top: 1px solid #40596c; }
-  .affiliations p a { padding: 17px 30px 17px 0; border: none; border-radius: 0; }
-  .affiliations p a::after { right: 0; }
-  .affiliation-name { font-size: 18px; line-height: 1.35; }
-  .affiliation-role { font-size: 14px; }
-}
 @media (min-width: 961px), (min-width: 761px) and (min-height: 541px) {
   .affiliations .university, .mobile-institute { display: none; }
   .desktop-institute { display: inline; }
@@ -161,29 +199,18 @@
   }
   @media (max-width: 1320px) {
     :root { --profile-width: calc(100% - 80px); }
-    .affiliations > div { grid-template-columns: 180px minmax(0,2fr) minmax(0,3fr); gap: 15px; }
-    .affiliations .small-label { font-size: 11px; }
-    .affiliations p a { padding-left: 17px; padding-right: 57px; }
-    .affiliations p a::after { right: 15px; }
   }
   @media (max-width: 1200px) {
     :root { --profile-header: 90px; }
-    .affiliations > div { grid-template-columns: 158px minmax(0,2fr) minmax(0,3fr); gap: 12px; }
-    .affiliations .small-label { letter-spacing: .09em; }
-    .affiliations p a { padding-left: 14px; padding-right: 51px; }
-    .affiliations p a::after { right: 12px; }
     .hero .eyebrow, html[lang="uk"] .hero .eyebrow { font-size: 10.5px; letter-spacing: .09em; }
   }
   @media (max-width: 1100px) {
     :root { --profile-width: calc(100% - 60px); --profile-header: 82px; }
-    .affiliations > div { padding: 18px 0; }
     .hero .hero-actions { grid-template-columns: 1.35fr 1fr; gap: 14px; }
     .hero .hero-action { padding: 0 15px; }
     .hero .hero-action svg { width: 20px; height: 20px; }
   }
   @media (max-width: 1039px) {
-    .affiliations > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .affiliations .small-label { grid-column: 1/-1; }
     .hero .eyebrow b { margin: 0 5px; }
     .hero .eyebrow::before { flex-basis: 18px; margin-right: 9px; }
   }
