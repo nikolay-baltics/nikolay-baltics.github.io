@@ -8,9 +8,9 @@
 .timeline-group{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;border-top:1px solid #63717a;padding-top:34px}
 .timeline-group+.timeline-group{margin-top:40px}
 .timeline-group h3{font-size:clamp(2rem,3vw,2.7rem);letter-spacing:-.035em;text-wrap:balance}
-.timeline article{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:6px 26px}
+.timeline article{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:6px 24px}
 .timeline article+article{border-top:1px solid #405260;margin-top:20px;padding-top:20px}
-.timeline .date{grid-row:span 2;color:var(--gold);font-size:.75rem;letter-spacing:.09em;padding-top:4px}
+.timeline .date{grid-row:span 2;align-self:start;color:var(--gold);font:400 1.25rem/1.4 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;text-transform:lowercase}
 .timeline h4{font-size:1.4rem;line-height:1.25;text-wrap:balance}
 .timeline article>p:last-child{font-size:.925rem;color:#bdcbd6;text-wrap:pretty}
 @media(max-width:1000px){
@@ -18,7 +18,7 @@
 }
 @media(max-width:700px){
   .timeline article{grid-template-columns:1fr}
-  .timeline .date{grid-row:auto;padding:0}
+  .timeline .date{grid-row:auto;font-size:1.125rem}
   .timeline-group{padding-top:25px}
   .timeline-group+.timeline-group{margin-top:34px}
 }
@@ -176,3 +176,41 @@ html[lang="uk"] .pub-meta span{overflow-wrap:anywhere}
 .hero-portrait img{width:101.5%;max-width:none;left:-1.5%;object-position:center 25%}
 @media(min-width:761px){.hero-portrait::after{content:"";position:absolute;inset:0 auto 0 0;width:13%;background:linear-gradient(to right,var(--navy),transparent);pointer-events:none}}
 @media(max-width:760px){.hero-portrait{order:-1;height:clamp(280px,81vw,600px)}.hero-portrait img{object-position:center 6%}}
+
+/* Speaking and media */
+.archive-link{display:inline-flex;align-items:center;flex-shrink:0}
+.archive-link svg{color:#80652e}
+#speaking .archive-link svg,.event-pages a[rel="next"] svg{margin-left:9px}
+.speaking-archive .archive-link svg,.event-pages a[rel="prev"] svg{margin-right:9px}
+.speaking-grid .text-link svg,.events .text-link svg{margin-left:6px;vertical-align:-1px;color:#80652e}
+@media(min-width:761px) and (min-height:830px){
+  .speaking-grid>div:first-child{position:sticky;top:116px;align-self:start}
+}
+.events article>span{display:block;font-size:.8125rem;letter-spacing:.045em;line-height:1.5}
+.events time{white-space:nowrap}
+.events article>.text-link{margin-top:8px}
+.events article>h3{line-height:1.25;text-wrap:pretty}
+.event-pages{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px}
+.event-pages span{font-size:.875rem;letter-spacing:normal;color:var(--muted)}
+.event-pages a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid #c5aa70;border-radius:5px;color:var(--navy);font-size:.9375rem;background:#faf8f3}
+.event-pages a:hover,.event-pages a:focus-visible{background:var(--gold);border-color:#b99b59}
+.event-pages a[rel="prev"] svg,.speaking-archive .archive-link svg{transform:rotate(180deg)}
+.speaking-archive{max-width:1080px}
+.speaking-archive h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.12}
+.speaking-archive .events{border-top:1px solid #99a7b2}
+.speaking-archive .events article{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:8px 26px;padding:28px 0}
+.speaking-archive .events article>span{grid-row:1/4;padding-top:5px}
+.speaking-archive .events article>:not(span){grid-column:2}
+.speaking-archive .events h2{font-size:1.55rem;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.speaking-archive .events p{font-size:1rem}
+.speaking-archive .events .text-link{justify-self:start;margin:2px 0 0}
+@media(max-width:760px){
+  .speaking-archive .events article{display:block;padding:24px 0}
+  .speaking-archive .events article>span{padding-top:0}
+  .speaking-archive .events h2{font-size:1.4rem;margin:9px 0}
+  .speaking-archive .events .text-link{margin-top:8px}
+}
+@media(max-width:480px){
+  .event-pages span,.event-pages a{font-size:.8125rem}
+  .event-pages a{padding:9px 11px}
+}
